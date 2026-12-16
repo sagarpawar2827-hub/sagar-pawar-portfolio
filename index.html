@@ -1,220 +1,166 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Sagar Pawar — Cloud & DevOps Engineer portfolio. AWS, Linux, Docker, Jenkins, Terraform, Kubernetes, Prometheus and Grafana." />
-  <meta name="theme-color" content="#080d18" />
-  <title>Sagar Pawar | Cloud & DevOps Engineer</title>
-  <style>
-    :root {
-      --bg: #080d18; --panel: #101a2b; --panel2: #0d1524; --text: #eef4ff;
-      --muted: #a7b4c9; --blue: #58a6ff; --cyan: #53e0d0; --line: rgba(160,190,230,.15);
-      --shadow: 0 18px 60px rgba(0,0,0,.28); --radius: 20px; --max: 1120px;
-    }
-    * { box-sizing: border-box; scroll-behavior: smooth; }
-    body { margin: 0; background: radial-gradient(circle at 78% 0%, rgba(40,112,200,.16), transparent 30%), var(--bg); color: var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; line-height: 1.65; }
-    a { color: inherit; text-decoration: none; }
-    .wrap { width: min(var(--max), calc(100% - 40px)); margin: auto; }
-    header { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(18px); background: rgba(8,13,24,.82); border-bottom: 1px solid var(--line); }
-    nav { min-height: 72px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
-    .brand { font-weight: 800; letter-spacing: -.04em; font-size: 1.12rem; }
-    .brand span { color: var(--cyan); }
-    .navlinks { display:flex; align-items:center; gap:24px; color: var(--muted); font-size:.92rem; }
-    .navlinks a:hover { color: var(--text); }
-    .menu { display:none; border:1px solid var(--line); color:var(--text); background:var(--panel); border-radius:10px; padding:8px 11px; }
-    .hero { padding: 104px 0 82px; display:grid; grid-template-columns: 1.35fr .8fr; align-items:center; gap:54px; }
-    .eyebrow { color:var(--cyan); text-transform:uppercase; letter-spacing:.16em; font-size:.76rem; font-weight:800; }
-    h1 { font-size:clamp(2.7rem, 6vw, 5.1rem); line-height:1.03; letter-spacing:-.065em; margin:16px 0 20px; }
-    h1 .gradient { background:linear-gradient(100deg,var(--blue),var(--cyan)); -webkit-background-clip:text; background-clip:text; color:transparent; }
-    .lead { color:var(--muted); max-width:680px; font-size:1.1rem; }
-    .actions { display:flex; flex-wrap:wrap; gap:13px; margin-top:30px; }
-    .btn { display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:12px 18px; border-radius:12px; font-weight:750; border:1px solid var(--line); transition:.2s; cursor:pointer; }
-    .btn.primary { background:linear-gradient(110deg,#2478d5,#1bb9b0); color:#06101c; border:0; }
-    .btn.secondary { background:rgba(255,255,255,.035); color:var(--text); }
-    .btn:hover { transform:translateY(-2px); box-shadow:var(--shadow); }
-    .hero-card { background:linear-gradient(145deg,rgba(30,55,88,.78),rgba(13,21,36,.95)); border:1px solid var(--line); border-radius:26px; padding:27px; box-shadow:var(--shadow); position:relative; overflow:hidden; }
-    .hero-card:before { content:""; position:absolute; width:190px;height:190px;border-radius:50%;background:rgba(83,224,208,.1);filter:blur(3px);right:-65px;top:-75px; }
-    .terminal-top { display:flex; gap:7px; margin-bottom:22px; }
-    .dot { width:9px;height:9px;border-radius:50%;background:#ff6b6b; }.dot:nth-child(2){background:#ffc857}.dot:nth-child(3){background:#53d69a}
-    .terminal { color:#b9cbe4; font: .9rem/2.05 ui-monospace,SFMono-Regular,Consolas,monospace; position:relative; }
-    .terminal b { color:var(--cyan); font-weight:600; }
-    .terminal .blue { color:var(--blue); }
-    section { padding:76px 0; }
-    .section-head { margin-bottom:30px; }
-    .section-head h2 { font-size:clamp(1.8rem,4vw,2.6rem); letter-spacing:-.045em; margin:7px 0; }
-    .section-head p { color:var(--muted); margin:0; max-width:700px; }
-    .about-grid { display:grid; grid-template-columns:1.25fr .75fr; gap:20px; }
-    .card { background:linear-gradient(145deg,rgba(17,28,46,.94),rgba(12,20,34,.96)); border:1px solid var(--line); border-radius:var(--radius); padding:25px; }
-    .card p { color:var(--muted); margin-top:0; }
-    .facts { display:grid; gap:13px; }
-    .fact { display:flex; justify-content:space-between; gap:15px; padding-bottom:12px; border-bottom:1px solid var(--line); }
-    .fact:last-child { border:0; padding:0; }
-    .fact span:first-child { color:var(--muted); }
-    .fact strong { text-align:right; }
-    .skills { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
-    .skill { background:var(--panel); border:1px solid var(--line); padding:18px; border-radius:15px; }
-    .skill .ico { font-size:1.35rem; margin-bottom:8px; }
-    .skill strong { display:block; }
-    .skill small { color:var(--muted); }
-    .projects { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
-    .project { display:flex; flex-direction:column; min-height:310px; }
-    .project-num { color:var(--cyan); font:700 .8rem ui-monospace,monospace; }
-    .project h3 { margin:12px 0 8px; font-size:1.2rem; line-height:1.35; }
-    .project p { color:var(--muted); font-size:.94rem; }
-    .tags { display:flex; flex-wrap:wrap; gap:7px; margin-top:auto; padding-top:14px; }
-    .tag { font-size:.75rem; color:#c8dcf7; background:rgba(88,166,255,.1); border:1px solid rgba(88,166,255,.17); padding:5px 9px; border-radius:999px; }
-    .experience { display:grid; grid-template-columns:180px 1fr; gap:25px; }
-    .timeline-label { color:var(--cyan); font-weight:750; }
-    .timeline-content h3 { margin:0 0 8px; }
-    .timeline-content p { color:var(--muted); margin:0; }
-    .learning { display:flex; flex-wrap:wrap; gap:10px; }
-    .learning span { padding:9px 13px; border-radius:10px; background:var(--panel); border:1px solid var(--line); color:#c9d8ed; }
-    .contact { text-align:center; padding:42px; background:linear-gradient(135deg,rgba(35,105,176,.2),rgba(26,166,157,.11)); border:1px solid var(--line); border-radius:24px; }
-    .contact p { color:var(--muted); max-width:620px; margin:0 auto 24px; }
-    footer { border-top:1px solid var(--line); padding:25px 0; color:var(--muted); font-size:.88rem; }
-    footer .wrap { display:flex; justify-content:space-between; gap:15px; flex-wrap:wrap; }
-    .reveal { opacity:0; transform:translateY(16px); transition:opacity .6s ease,transform .6s ease; }
-    .reveal.visible { opacity:1; transform:none; }
-    @media(max-width:850px){ .hero{grid-template-columns:1fr; padding-top:75px; gap:35px}.about-grid{grid-template-columns:1fr}.skills{grid-template-columns:repeat(2,1fr)}.projects{grid-template-columns:1fr 1fr} }
-    @media(max-width:620px){ .wrap{width:min(100% - 28px,var(--max))}.navlinks{display:none;position:absolute;top:71px;left:0;right:0;padding:18px 22px 22px;background:#0b1321;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.menu{display:block}.hero{padding:65px 0 55px}section{padding:55px 0}.projects{grid-template-columns:1fr}.experience{grid-template-columns:1fr;gap:8px}.contact{padding:30px 20px} }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sagar Pawar | Cloud & DevOps Engineer</title>
+<style>
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:#080d18;color:#edf4ff;font-family:Arial,sans-serif;line-height:1.7}
+.container{width:90%;max-width:1100px;margin:auto}
+header{padding:22px 0;border-bottom:1px solid #24344d;position:sticky;top:0;background:#080d18;z-index:5}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:bold;color:#54dcd0}
+nav a{color:#b8c8df;text-decoration:none;margin:0 10px}
+.hero{padding:90px 0}
+h1{font-size:clamp(40px,7vw,65px);line-height:1.15}
+h1 span,h2{color:#54dcd0}
+p{color:#aabbd2}
+.btn{display:inline-block;padding:12px 20px;margin:8px 5px 8px 0;border-radius:8px;background:#168bd2;color:white;text-decoration:none;font-weight:bold}
+.btn.alt{background:#14243a;border:1px solid #54dcd0}
+section{padding:55px 0;border-top:1px solid #1c2b40}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:#111e31;padding:24px;border:1px solid #263a55;border-radius:14px}
+.card h3{color:#65baff}
+.tag{display:inline-block;background:#1a3550;color:#70dcd3;padding:5px 10px;margin:4px;border-radius:15px;font-size:13px}
+footer{text-align:center;padding:30px;color:#8295af}
+@media(max-width:600px){nav{gap:12px}nav a{margin:4px;font-size:13px}.hero{padding:55px 0}}
+</style>
 </head>
 <body>
+
 <header>
-  <div class="wrap">
-    <nav>
-      <a class="brand" href="#home">SAGAR<span>.</span></a>
-      <button class="menu" id="menuBtn" aria-label="Toggle navigation">☰</button>
-      <div class="navlinks" id="navLinks">
-        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
-      </div>
-    </nav>
-  </div>
+<div class="container">
+<nav>
+<div class="logo">SAGAR PAWAR.</div>
+<div>
+<a href="#about">About</a>
+<a href="#skills">Skills</a>
+<a href="#projects">Projects</a>
+<a href="#contact">Contact</a>
+</div>
+</nav>
+</div>
 </header>
 
-<main>
-  <div class="wrap">
-    <section class="hero" id="home">
-      <div class="reveal">
-        <div class="eyebrow">Cloud • DevOps • Automation</div>
-        <h1>Hi, I'm Sagar<br><span class="gradient">Pawar.</span></h1>
-        <p class="lead">Aspiring Cloud &amp; DevOps Engineer with a foundation in Electrical Engineering, three months of internship experience, and hands-on project work in AWS, Linux, CI/CD, infrastructure automation and monitoring.</p>
-        <div class="actions">
-          <a class="btn primary" href="#projects">Explore my work <span>↗</span></a>
-          <a class="btn secondary" href="#contact">Let's connect</a>
-        </div>
-      </div>
-      <div class="hero-card reveal" aria-label="Developer terminal illustration">
-        <div class="terminal-top"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
-        <div class="terminal">
-          <div><b>sagar@devops</b>:~$ whoami</div>
-          <div class="blue">Cloud &amp; DevOps Engineer</div>
-          <div><b>sagar@devops</b>:~$ toolkit</div>
-          <div>aws · linux · docker</div>
-          <div>jenkins · terraform · kubernetes</div>
-          <div>prometheus · grafana</div>
-          <div><b>sagar@devops</b>:~$ mission</div>
-          <div class="blue">Automate. Deploy. Monitor. Improve.</div>
-          <div><b>sagar@devops</b>:~$ <span class="blue">_</span></div>
-        </div>
-      </div>
-    </section>
+<main class="container">
 
-    <section id="about">
-      <div class="section-head reveal"><div class="eyebrow">01 / About me</div><h2>Engineering mindset. Cloud-first direction.</h2><p>I bring a problem-solving mindset from my Electrical Engineering background into cloud infrastructure and DevOps practices.</p></div>
-      <div class="about-grid">
-        <article class="card reveal">
-          <p>I am a B.Tech graduate (2025) building my career in Cloud and DevOps. My learning journey combines hands-on cloud training, a three-month internship, and practical projects focused on automating infrastructure, building CI/CD workflows and monitoring containerized workloads.</p>
-          <p>I enjoy learning by building, troubleshooting issues methodically and documenting solutions. I am looking for an entry-level opportunity where I can contribute, learn from experienced engineers and grow into production-focused DevOps work.</p>
-        </article>
-        <aside class="card facts reveal">
-          <div class="fact"><span>Education</span><strong>B.Tech, 2025</strong></div>
-          <div class="fact"><span>Background</span><strong>Electrical Engineering</strong></div>
-          <div class="fact"><span>Experience</span><strong>3-month internship</strong></div>
-          <div class="fact"><span>Career focus</span><strong>Cloud &amp; DevOps</strong></div>
-          <div class="fact"><span>Availability</span><strong>Entry-level opportunities</strong></div>
-        </aside>
-      </div>
-    </section>
+<div class="hero">
+<p>☁ CLOUD ENGINEERING | DEVOPS | AUTOMATION</p>
+<h1>Hi, I'm Sagar<br><span>Cloud & DevOps Engineer</span></h1>
+<p>
+B.Tech graduate with an Electrical Engineering background,
+three months of internship experience and hands-on experience
+with AWS, Linux, Docker, Jenkins, Terraform and Kubernetes.
+Passionate about cloud infrastructure, automation and CI/CD.
+</p>
 
-    <section id="skills">
-      <div class="section-head reveal"><div class="eyebrow">02 / Technical skills</div><h2>Tools I work with</h2><p>Core technologies used in my learning and hands-on projects.</p></div>
-      <div class="skills">
-        <div class="skill reveal"><div class="ico">☁️</div><strong>AWS Cloud</strong><small>EC2, S3, VPC, IAM</small></div>
-        <div class="skill reveal"><div class="ico">🐧</div><strong>Linux</strong><small>CLI, shell basics, troubleshooting</small></div>
-        <div class="skill reveal"><div class="ico">🐳</div><strong>Docker</strong><small>Images, containers, Dockerfiles</small></div>
-        <div class="skill reveal"><div class="ico">⚙️</div><strong>Jenkins</strong><small>Freestyle jobs, CI/CD pipelines</small></div>
-        <div class="skill reveal"><div class="ico">🏗️</div><strong>Terraform</strong><small>IaC, state, variables, modules</small></div>
-        <div class="skill reveal"><div class="ico">☸️</div><strong>Kubernetes</strong><small>Deployments, pods, services</small></div>
-        <div class="skill reveal"><div class="ico">📈</div><strong>Prometheus</strong><small>Metrics and PromQL fundamentals</small></div>
-        <div class="skill reveal"><div class="ico">📊</div><strong>Grafana</strong><small>Dashboards and visualization</small></div>
-      </div>
-    </section>
+<a class="btn" href="#projects">Explore Projects</a>
+<a class="btn alt" href="resume.pdf" target="_blank">View Resume ↗</a>
+<a class="btn alt" href="resume.pdf" download>Download Resume ↓</a>
+</div>
 
-    <section id="projects">
-      <div class="section-head reveal"><div class="eyebrow">03 / Featured projects</div><h2>Building through hands-on practice</h2><p>Practical projects demonstrating automation, cloud infrastructure and monitoring concepts.</p></div>
-      <div class="projects">
-        <article class="card project reveal">
-          <div class="project-num">PROJECT_01</div>
-          <h3>Automated CI/CD Pipeline</h3>
-          <p>Created a Jenkins-based workflow integrated with GitHub to automate the application build and deployment flow. Used Docker containers to package the application and AWS EC2 as the deployment environment.</p>
-          <div class="tags"><span class="tag">Jenkins</span><span class="tag">Docker</span><span class="tag">AWS EC2</span><span class="tag">GitHub</span><span class="tag">Linux</span></div>
-        </article>
-        <article class="card project reveal">
-          <div class="project-num">PROJECT_02</div>
-          <h3>AWS Infrastructure Automation with Terraform</h3>
-          <p>Practiced Infrastructure as Code by defining AWS networking and compute resources, including a VPC, subnets, EC2 instances and security groups. Explored reusable configuration and remote state practices.</p>
-          <div class="tags"><span class="tag">Terraform</span><span class="tag">AWS VPC</span><span class="tag">EC2</span><span class="tag">S3</span><span class="tag">DynamoDB</span></div>
-        </article>
-        <article class="card project reveal">
-          <div class="project-num">PROJECT_03</div>
-          <h3>Kubernetes Monitoring with Prometheus &amp; Grafana</h3>
-          <p>Set up a Kubernetes monitoring environment using Prometheus to collect metrics and Grafana to visualize them. Practiced exploring cluster health and querying workload metrics with PromQL.</p>
-          <div class="tags"><span class="tag">Kubernetes</span><span class="tag">Prometheus</span><span class="tag">Grafana</span><span class="tag">PromQL</span></div>
-        </article>
-      </div>
-    </section>
+<section id="about">
+<h2>About Me</h2>
+<div class="card">
+<p>
+I am a motivated Cloud and DevOps Engineer transitioning from
+an Electrical Design background into IT. I have practical
+exposure to AWS cloud services, Linux administration,
+containerization, infrastructure automation and monitoring.
+</p>
+<p>
+My focus is on building reliable infrastructure, automating
+deployment workflows and continuously improving my technical skills.
+</p>
+<strong>Education:</strong> B.Tech – Sharnbasava University (2025)
+<br>
+<strong>Experience:</strong> Three-month internship experience
+<br>
+<strong>Current Role:</strong> Engineer – Power Matrix Solutions Pvt. Ltd.
+</div>
+</section>
 
-    <section id="experience">
-      <div class="section-head reveal"><div class="eyebrow">04 / Experience &amp; learning</div><h2>My professional journey</h2></div>
-      <div class="card experience reveal">
-        <div class="timeline-label">3 months</div>
-        <div class="timeline-content"><h3>Internship Experience</h3><p>Completed a three-month internship. Add your official role title, company name, dates and key responsibilities here before publishing.</p></div>
-        <div class="timeline-label">2025</div>
-        <div class="timeline-content"><h3>B.Tech Graduate</h3><p>Electrical Engineering background, bringing an engineering approach to troubleshooting, systems thinking and continuous learning.</p></div>
-      </div>
-      <div style="height:20px"></div>
-      <div class="section-head reveal"><h2 style="font-size:1.35rem">Currently strengthening</h2></div>
-      <div class="learning reveal"><span>Cloud architecture</span><span>CI/CD automation</span><span>Linux administration</span><span>Container orchestration</span><span>Infrastructure as Code</span><span>Monitoring &amp; observability</span></div>
-    </section>
+<section id="skills">
+<h2>Technical Skills</h2>
+<div class="grid">
+<div class="card"><h3>Cloud</h3><span class="tag">AWS</span><span class="tag">GCP</span><span class="tag">EC2</span><span class="tag">S3</span><span class="tag">VPC</span></div>
+<div class="card"><h3>DevOps</h3><span class="tag">Jenkins</span><span class="tag">Docker</span><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">CI/CD</span></div>
+<div class="card"><h3>Infrastructure</h3><span class="tag">Terraform</span><span class="tag">Linux</span><span class="tag">Bash</span><span class="tag">Kubernetes</span></div>
+<div class="card"><h3>Monitoring</h3><span class="tag">Prometheus</span><span class="tag">Grafana</span><span class="tag">PromQL</span></div>
+</div>
+</section>
 
-    <section id="contact">
-      <div class="contact reveal">
-        <div class="eyebrow">05 / Contact</div>
-        <h2>Let's build something reliable.</h2>
-        <p>I'm interested in entry-level Cloud and DevOps opportunities, internships and opportunities to learn with engineering teams. Feel free to connect.</p>
-        <div class="actions" style="justify-content:center">
-          <!-- Replace the placeholder email and profile links before publishing. -->
-          <a class="btn primary" href="mailto:your.email@example.com">Email me ↗</a>
-          <a class="btn secondary" href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-          <a class="btn secondary" href="https://github.com/" target="_blank" rel="noreferrer">GitHub ↗</a>
-        </div>
-      </div>
-    </section>
-  </div>
+<section id="projects">
+<h2>Featured Projects</h2>
+<div class="grid">
+
+<div class="card">
+<h3>01. Automated CI/CD Pipeline</h3>
+<p>
+Built a Jenkins-based CI/CD workflow integrated with GitHub.
+Automated build and deployment processes using Docker
+containers hosted on AWS EC2.
+</p>
+<span class="tag">Jenkins</span><span class="tag">Docker</span>
+<span class="tag">AWS EC2</span><span class="tag">Linux</span>
+</div>
+
+<div class="card">
+<h3>02. AWS Infrastructure Automation</h3>
+<p>
+Provisioned AWS infrastructure using Terraform, including
+VPC, public and private subnets, EC2 and security groups.
+Configured S3 remote state and DynamoDB state locking.
+</p>
+<span class="tag">Terraform</span><span class="tag">AWS</span>
+<span class="tag">S3</span><span class="tag">DynamoDB</span>
+</div>
+
+<div class="card">
+<h3>03. Infrastructure Monitoring</h3>
+<p>
+Implemented infrastructure monitoring using Prometheus
+and Grafana. Configured Node Exporter and dashboards
+to visualize CPU, memory, disk and system metrics.
+</p>
+<span class="tag">Prometheus</span><span class="tag">Grafana</span>
+<span class="tag">Linux</span><span class="tag">Docker</span>
+</div>
+
+</div>
+</section>
+
+<section>
+<h2>Certifications & Achievements</h2>
+<div class="card">
+<p>AWS Cloud Cohort – CloudDevOpsHub (2026)</p>
+<p>DevOps hands-on training – Linux, Git, Docker, Jenkins, Kubernetes and CI/CD.</p>
+<p>1st Prize Winner – ISRO Competition (Team Achievement)</p>
+</div>
+</section>
+
+<section id="contact">
+<h2>Let's Connect</h2>
+<div class="card">
+<p>Interested in Cloud and DevOps opportunities. Feel free to contact me.</p>
+<p>📧 sagarpawar2827@gmail.com</p>
+<p>📱 +91 76766 59996</p>
+
+<a class="btn" href="mailto:sagarpawar2827@gmail.com">Email Me</a>
+<a class="btn" href="tel:+917676659996">Call Me</a>
+<a class="btn" href="https://wa.me/917676659996" target="_blank">WhatsApp</a>
+<a class="btn alt" href="https://www.linkedin.com/in/sagarpawar2827" target="_blank">LinkedIn</a>
+<a class="btn alt" href="https://github.com/sagarpawar2827-hub" target="_blank">GitHub</a>
+</div>
+</section>
+
 </main>
-<footer><div class="wrap"><span>© <span id="year"></span> Sagar Pawar</span><span>Designed for Cloud &amp; DevOps opportunities.</span></div></footer>
-<script>
-  document.getElementById('year').textContent = new Date().getFullYear();
-  const menuBtn = document.getElementById('menuBtn');
-  const navLinks = document.getElementById('navLinks');
-  menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
-  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-</script>
+
+<footer>
+© 2026 Sagar Pawar | Cloud & DevOps Engineer
+</footer>
+
 </body>
 </html>
